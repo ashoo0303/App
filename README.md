@@ -43,3 +43,4 @@ npx expo start
 ```
 
 Then scan the QR code with Expo Go (Android) or the Camera app (iOS), or press `a` / `i` for an emulator.
+# App
