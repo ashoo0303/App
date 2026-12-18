@@ -22,6 +22,7 @@ export default function AdminScreen() {
   const [error, setError] = useState(null);
   const [search, setSearch] = useState('');
 
+  // home  screeen  pr data show karvaany kh liay yeh  code hain 
   useEffect(() => {
     const q = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
 
@@ -64,6 +65,7 @@ export default function AdminScreen() {
     );
   }, [products, search]);
 
+  // delete  button pr click hota hain  th  ueh code chlta haon 
   const confirmDelete = (item) => {
     const doDelete = async () => {
       try {

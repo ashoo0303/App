@@ -36,6 +36,7 @@ export default function ProductFormScreen() {
   const [loadingDoc, setLoadingDoc] = useState(isEditing);
   const [error, setError] = useState(null);
 
+  // product ka datta  jaisy  hi screeen  khulti hain  toh  dekhny kh laiy yeh code chlta hain
   useEffect(() => {
     if (!isEditing) return;
 
@@ -130,6 +131,7 @@ export default function ProductFormScreen() {
     return url;
   };
 
+  // save button pr click hota hain  th  ueh code chlta hain
   const handleSave = async () => {
     const parsedPrice = parseFloat(price);
 
@@ -182,6 +184,7 @@ export default function ProductFormScreen() {
     }
   };
 
+  // delete button pr click hota hain  th  ueh code chlta haon 
   const confirmDelete = () => {
     const doDelete = async () => {
       try {
