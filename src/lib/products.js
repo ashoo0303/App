@@ -2,6 +2,7 @@ import { deleteDoc, doc } from 'firebase/firestore';
 import { deleteObject, ref } from 'firebase/storage';
 import { db, storage } from './firebase';
 
+// delete  krny khliay  profducts  ka funcion ye h hain 
 export async function deleteProductImage(imageUrl) {
   if (!imageUrl || !imageUrl.includes('firebasestorage.googleapis.com')) return;
   try {
