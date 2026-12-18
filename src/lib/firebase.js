@@ -9,7 +9,7 @@ const firebaseConfig = {
   storageBucket: "apptesting-e7975.firebasestorage.app",
   messagingSenderId: "838610971862",
   appId: "1:838610971862:web:0a35e756815fe9fdfced77",
-  measurementId: "G-WP8X4PT47X"
+  measurementId: "G-WP8X4PT47X",
 };
 
 const app = initializeApp(firebaseConfig);

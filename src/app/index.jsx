@@ -92,8 +92,8 @@ export default function AdminScreen() {
         style={styles.cardMain}
         onPress={() => router.push({ pathname: '/add-product', params: { id: item.id } })}
       >
-      {item.imageUrl ? (
-        <Image source={{ uri: item.imageUrl }} style={styles.image} />
+      {item.image || item.imageUrl ? (
+        <Image source={{ uri: item.image || item.imageUrl }} style={styles.image} />
       ) : (
         <View style={[styles.image, styles.imagePlaceholder]}>
           <Text style={styles.imagePlaceholderText}>No image</Text>

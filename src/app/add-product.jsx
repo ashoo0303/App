@@ -31,7 +31,7 @@ export default function ProductFormScreen() {
   const [imageBase64, setImageBase64] = useState(null);
   const [imageFileName, setImageFileName] = useState(null);
   const [imageMimeType, setImageMimeType] = useState(null);
-  const [imageUrl, setImageUrl] = useState(null);
+  const [image, setImage] = useState(null);
   const [saving, setSaving] = useState(false);
   const [loadingDoc, setLoadingDoc] = useState(isEditing);
   const [error, setError] = useState(null);
@@ -50,8 +50,8 @@ export default function ProductFormScreen() {
         setName(data.name ?? '');
         setPrice(data.price != null ? String(data.price) : '');
         setCategory(data.category ?? '');
-        setDescription(data.description ?? '');
-        setImageUrl(data.imageUrl ?? null);
+        setDescription(data.description ?? data.notes ?? '');
+        setImage(data.image ?? null);
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoadingDoc(false));
@@ -86,7 +86,7 @@ export default function ProductFormScreen() {
   const uploadImage = async () => {
     if (!imageUri) {
       console.log('[upload] skipped, no new image selected');
-      return imageUrl;
+      return image;
     }
 
     console.log('[upload] imageUri:', imageUri, 'hasBase64:', Boolean(imageBase64));
@@ -156,7 +156,8 @@ export default function ProductFormScreen() {
         price: parsedPrice,
         category: category.trim() || null,
         description: description.trim() || null,
-        imageUrl: url,
+        notes: description.trim() || null,
+        image: url,
       };
 
       console.log('[save] writing to firestore...');
@@ -188,7 +189,7 @@ export default function ProductFormScreen() {
   const confirmDelete = () => {
     const doDelete = async () => {
       try {
-        await deleteProduct({ id, imageUrl });
+        await deleteProduct({ id, image });
         console.log('[delete] product deleted:', id);
         router.back();
       } catch (err) {
@@ -215,7 +216,7 @@ export default function ProductFormScreen() {
     );
   }
 
-  const previewUri = imageUri || imageUrl;
+  const previewUri = imageUri || image;
 
   return (
     <KeyboardAvoidingView
